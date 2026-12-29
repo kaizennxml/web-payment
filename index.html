@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- >>> UBAH DI SINI: Judul tab browser <<< -->
+  <title>Payment — Kaii Store x Elaina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* >>> UBAH DI SINI: Palet warna tema <<< */
+      --bg-main: #f5f2fc;
+      --bg-surface: #ece6fa;
+      --card-bg: #ffffff;
+      --primary: #7c5cbf;
+      --primary-dark: #573a94;
+      --primary-soft: #eee8fb;
+      --gold: #d9a74a;
+      --gold-soft: #fbf4e4;
+      --text-main: #2e2442;
+      --text-muted: #70648a;
+      --border-soft: #dfd6f5;
+      --shadow-card: 0 8px 26px rgba(108, 80, 173, 0.12);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(169, 146, 226, 0.18), transparent 35%),
+        radial-gradient(circle at 85% 30%, rgba(217, 167, 74, 0.12), transparent 35%),
+        radial-gradient(var(--border-soft) 1.2px, transparent 1.2px);
+      background-size: 100% 100%, 100% 100%, 22px 22px;
+      color: var(--text-main);
+      line-height: 1.5;
+      padding: 16px 14px 40px;
+    }
+
+    .container {
+      max-width: 460px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* HERO HEADER */
+    .hero-card {
+      background: linear-gradient(135deg, #6b52a3 0%, #9b84cf 55%, #bfa9e6 100%);
+      border: 2px solid #ffffff;
+      border-radius: 24px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(87, 58, 148, 0.25);
+      color: #ffffff;
+    }
+
+    .hero-card::after {
+      content: '✦';
+      position: absolute;
+      top: 14px;
+      right: 130px;
+      color: rgba(255, 232, 179, 0.85);
+      font-size: 1.2rem;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(6px);
+      color: #fffaf0;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.88rem;
+      color: #f3ecff;
+      margin-bottom: 2px;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.15rem;
+      line-height: 1.08;
+      color: #ffe8b0;
+      text-shadow: 0 3px 10px rgba(46, 36, 66, 0.35);
+      margin-bottom: 6px;
+    }
+
+    .hero-handle {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #f3ecff;
+      margin-bottom: 12px;
+    }
+
+    .hero-banner-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 232, 176, 0.6);
+      color: #fff7e0;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .hero-avatar {
+      width: 112px;
+      height: 126px;
+      border-radius: 20px;
+      object-fit: cover;
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 20px rgba(46, 36, 66, 0.3);
+      background: #e4dbf5;
+      flex-shrink: 0;
+    }
+
+    /* SECTION TITLE */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      padding-left: 2px;
+    }
+
+    .section-title .sparkle {
+      color: var(--gold);
+      font-size: 1rem;
+    }
+
+    /* NOTE LIST */
+    .note-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .note-item {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+      box-shadow: 0 4px 14px rgba(108, 80, 173, 0.06);
+    }
+
+    .note-icon-wrap {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .note-badge-num {
+      position: absolute;
+      right: -5px;
+      bottom: -5px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      color: #8c661c;
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 1px 4px;
+      border-radius: 6px;
+    }
+
+    .note-text {
+      font-size: 0.85rem;
+      color: var(--text-main);
+    }
+
+    .note-text strong {
+      color: var(--primary-dark);
+    }
+
+    /* CARD */
+    .card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .card-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    /* QRIS */
+    .qris-frame {
+      background: linear-gradient(145deg, #f3eeff, #e7dcf9);
+      border: 2px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 10px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .qris-frame:hover {
+      transform: translateY(-2px);
+    }
+
+    .qris-img {
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+      background: #ffffff;
+    }
+
+    .payment-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin: 14px 0;
+    }
+
+    .chip {
+      background: var(--bg-main);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #8665cc 0%, #6343a6 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(108, 80, 173, 0.3);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* FORM */
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 5px;
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-main);
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    .preview-box {
+      background: var(--primary-soft);
+      border: 1.5px dashed #c8b8eb;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .preview-box strong {
+      color: var(--primary-dark);
+    }
+
+    /* RATING */
+    .rating-summary {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1.5px solid var(--border-soft);
+      margin-bottom: 16px;
+    }
+
+    .rating-score-box {
+      text-align: center;
+      min-width: 84px;
+    }
+
+    .rating-big {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--primary-dark);
+    }
+
+    .stars-static {
+      color: var(--gold);
+      font-size: 0.95rem;
+      margin: 4px 0 2px;
+    }
+
+    .rating-count {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .rating-bars {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 7px;
+      background: var(--primary-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #9b84cf, #6f4fb5);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .review-action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .star-picker {
+      display: flex;
+      gap: 3px;
+    }
+
+    .star-btn {
+      font-size: 1.55rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #dcd3f0;
+      transition: transform 0.15s, color 0.15s;
+    }
+
+    .star-btn.active {
+      color: var(--gold);
+      transform: scale(1.08);
+    }
+
+    /* REVIEWS 2-COLUMN GRID */
+    .review-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .review-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      background: var(--card-bg);
+      border: 1.5px dashed var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .review-item {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      box-shadow: 0 4px 12px rgba(108, 80, 173, 0.05);
+    }
+
+    .review-name {
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--primary-dark);
+      margin-bottom: 3px;
+    }
+
+    .review-text {
+      font-size: 0.78rem;
+      color: var(--text-main);
+    }
+
+    /* FOOTER */
+    .footer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .footer strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      color: var(--primary-dark);
+      font-size: 0.88rem;
+      margin-bottom: 2px;
+    }
+
+    /* MODAL ZOOM QRIS */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(35, 25, 56, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal img {
+      max-width: 100%;
+      max-height: 85vh;
+      border-radius: 16px;
+      border: 3px solid #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <!-- HEADER -->
+    <header class="hero-card">
+      <div class="hero-top">
+        <div>
+          <!-- >>> UBAH DI SINI: Identitas toko & handle <<< -->
+          <div class="badge-pill">✦ kaii store</div>
+          <p class="hero-subtitle">The Wandering Witch's</p>
+          <h1 class="hero-title">Kaii Store <span style="font-size:1.3rem;">✦</span></h1>
+          <p class="hero-handle">@kaiistore.id</p>
+          <div class="hero-banner-pill">✦ PAYMENT KAII STORE ✦</div>
+        </div>
+        <!-- >>> UBAH DI SINI: Foto Elaina (samakan dengan nama file di GitHub) <<< -->
+        <img
+          src="a06213402cd1f8fa422f3c9060a29867.jpg"
+          alt="Elaina - Kaii Store"
+          class="hero-avatar"
+        />
+      </div>
+    </header>
+
+    <!-- NOTE PENTING -->
+    <section>
+      <h2 class="section-title"><span class="sparkle">✦</span> Note Penting</h2>
+      <div class="note-list">
+        <!-- >>> UBAH DI SINI: Isi catatan/aturan toko (01–04) <<< -->
+        <div class="note-item">
+          <div class="note-icon-wrap">🔮<span class="note-badge-num">01</span></div>
+          <p class="note-text">Mau order? <strong>Chat admin dulu</strong> untuk konfirmasi order sebelum transfer ya! ♡</p>
+        </div>
+        <div class="note-item">
+          <div class="note-icon-wrap">🪙<span class="note-badge-num">02</span></div>
+          <p class="note-text">Pembayaran via <strong>QRIS All Payment</strong> — support e-wallet &amp; bank, no fee.</p>
+        </div>
+        <div class="note-item">
+          <div class="note-icon-wrap">📸<span class="note-badge-num">03</span></div>
+          <p class="note-text">Kirim <strong>SS bukti transfer</strong> — no crop, no edit. Bukti palsu = blacklist.</p>
+        </div>
+        <div class="note-item">
+          <div class="note-icon-wrap">🧹<span class="note-badge-num">04</span></div>
+          <p class="note-text">All trx <strong>no refund</strong> (kecuali kesalahan dari admin). <strong>Wajib sabar!</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- QRIS -->
+    <section>
+      <h2 class="section-title"><span class="sparkle">✦</span> QRIS All Payment</h2>
+      <div class="card">
+        <h3 class="card-title">QRIS All Payment</h3>
+        <p class="card-desc">Scan pakai aplikasi apa saja. Tap gambar untuk perbesar.</p>
+
+        <div class="qris-frame" id="qrisFrame">
+          <!-- >>> UBAH DI SINI: Gambar QRIS (samakan dengan nama file di GitHub) <<< -->
+          <img
+            id="qrisImage"
+            src="IMG_20261230_031409.jpg"
+            alt="QRIS Kaii Store x Elaina"
+            class="qris-img"
+          />
+        </div>
+
+        <!-- >>> UBAH DI SINI: Daftar metode pembayaran yang tampil <<< -->
+        <div class="payment-chips">
+          <span class="chip">gopay</span>
+          <span class="chip">OVO</span>
+          <span class="chip">DANA</span>
+          <span class="chip">ShopeePay</span>
+          <span class="chip">BCA</span>
+          <span class="chip">Mandiri</span>
+          <span class="chip">BRI</span>
+          <span class="chip">BNI</span>
+          <span class="chip">SeaBank</span>
+        </div>
+
+        <div style="text-align:center;">
+          <!-- >>> UBAH DI SINI: Link & nama file download QRIS <<< -->
+          <a id="downloadQrisBtn" href="IMG_20261230_031409.jpg" download="QRIS-Kaii-Store-Elaina.jpg" class="btn btn-primary">
+            ↓ Simpan QRIS
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONFIRMASI WHATSAPP -->
+    <section>
+      <h2 class="section-title"><span class="sparkle">✦</span> Sudah transfer?</h2>
+      <div class="card">
+        <h3 class="card-title">Sudah transfer?</h3>
+        <p class="card-desc">
+          <!-- >>> UBAH DI SINI: Teks nomor WA admin yang terlihat <<< -->
+          Kirim bukti transfer ke WhatsApp admin <strong>089507835007</strong>.
+        </p>
+
+        <div class="form-group">
+          <label class="form-label" for="senderName">Nama pengirim</label>
+          <input type="text" id="senderName" class="form-input" placeholder="Isi nama kamu dulu ya" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="orderNote">Pesanan (opsional)</label>
+          <!-- >>> UBAH DI SINI: Contoh pesanan di placeholder <<< -->
+          <input type="text" id="orderNote" class="form-input" placeholder="contoh: MLBB 399💎 / Alight Motion 1 thn" />
+        </div>
+
+        <div class="preview-box" id="waPreview">
+          <strong>Metode:</strong> QRIS All Payment.<br/>
+          Pesan: "Halo kak! payment confirmation from [nama] via QRIS All Payment, tolong dicek ya~"
+        </div>
+
+        <button type="button" id="sendWaBtn" class="btn btn-primary btn-full">
+          💬 Kirim ke WhatsApp
+        </button>
+      </div>
+    </section>
+
+    <!-- RATE STORE -->
+    <section>
+      <h2 class="section-title"><span class="sparkle">✦</span> Rate Store</h2>
+      <div class="card">
+        <div class="rating-summary">
+          <div class="rating-score-box">
+            <div class="rating-big" id="avgScore">0.0</div>
+            <div class="stars-static" id="avgStars">☆☆☆☆☆</div>
+            <div class="rating-count" id="totalReviews">0 ulasan</div>
+          </div>
+          <div class="rating-bars" id="ratingBars"></div>
+        </div>
+
+        <h3 class="card-title" style="font-size: 1rem; margin-bottom: 10px;">Tulis ulasanmu</h3>
+        <form id="reviewForm">
+          <div class="form-group">
+            <input type="text" id="revName" class="form-input" placeholder="Nama kamu" required />
+          </div>
+          <div class="form-group">
+            <textarea id="revText" class="form-textarea" maxlength="300" placeholder="Ceritain pengalaman order kamu~" required></textarea>
+          </div>
+          <div class="review-action-row">
+            <div class="star-picker" id="starPicker">
+              <button type="button" class="star-btn active" data-val="1">★</button>
+              <button type="button" class="star-btn active" data-val="2">★</button>
+              <button type="button" class="star-btn active" data-val="3">★</button>
+              <button type="button" class="star-btn active" data-val="4">★</button>
+              <button type="button" class="star-btn active" data-val="5">★</button>
+            </div>
+            <button type="submit" class="btn btn-primary">★ Kirim ulasan</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="review-grid" id="reviewGrid"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <!-- >>> UBAH DI SINI: Footer & copyright <<< -->
+      <strong>Kaii Store x Elaina</strong>
+      Pastikan nama penerima sesuai sebelum membayar.<br/>
+      © 2026 Kaii Store
+    </footer>
+  </main>
+
+  <!-- MODAL ZOOM QRIS -->
+  <div class="modal" id="qrisModal">
+    <img id="qrisModalImg" src="" alt="QRIS Zoom" />
+  </div>
+
+  <script>
+    // ====== 1. WHATSAPP CONFIRMATION ======
+    // >>> UBAH DI SINI: Nomor WA admin (format 62..., tanpa + atau spasi) <<<
+    const WA_NUMBER = '6289507835007';
+    const senderName = document.getElementById('senderName');
+    const orderNote = document.getElementById('orderNote');
+    const waPreview = document.getElementById('waPreview');
+    const sendWaBtn = document.getElementById('sendWaBtn');
+
+    function buildWaMessage() {
+      const name = senderName.value.trim() || '[nama]';
+      const order = orderNote.value.trim();
+      const orderPart = order ? ` (${order})` : '';
+      // >>> UBAH DI SINI: Template pesan WhatsApp otomatis <<<
+      return `Halo kak! payment confirmation from ${name}${orderPart} via QRIS All Payment, tolong dicek ya~`;
+    }
+
+    function updatePreview() {
+      waPreview.innerHTML = `<strong>Metode:</strong> QRIS All Payment.<br/>Pesan: "${buildWaMessage()}"`;
+    }
+
+    senderName.addEventListener('input', updatePreview);
+    orderNote.addEventListener('input', updatePreview);
+
+    sendWaBtn.addEventListener('click', () => {
+      if (!senderName.value.trim()) {
+        alert('Isi nama pengirim dulu ya!');
+        senderName.focus();
+        return;
+      }
+      const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(buildWaMessage())}`;
+      window.open(url, '_blank');
+    });
+
+    // ====== 2. MODAL ZOOM QRIS ======
+    const qrisFrame = document.getElementById('qrisFrame');
+    const qrisImage = document.getElementById('qrisImage');
+    const qrisModal = document.getElementById('qrisModal');
+    const qrisModalImg = document.getElementById('qrisModalImg');
+
+    qrisFrame.addEventListener('click', () => {
+      qrisModalImg.src = qrisImage.src;
+      qrisModal.classList.add('open');
+    });
+
+    qrisModal.addEventListener('click', () => {
+      qrisModal.classList.remove('open');
+    });
+
+    // ====== 3. RATE & ULASAN ======
+    // >>> UBAH DI SINI: Key penyimpanan ulasan (kosongkan ulasan awal) <<<
+    const STORAGE_KEY = 'kaii_elaina_reviews_v2';
+    const defaultReviews = [];
+
+    let reviews = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (!Array.isArray(reviews)) {
+      reviews = defaultReviews;
+    }
+    let selectedRating = 5;
+
+    const starBtns = document.querySelectorAll('.star-btn');
+    const reviewForm = document.getElementById('reviewForm');
+    const reviewGrid = document.getElementById('reviewGrid');
+    const avgScore = document.getElementById('avgScore');
+    const avgStars = document.getElementById('avgStars');
+    const totalReviews = document.getElementById('totalReviews');
+    const ratingBars = document.getElementById('ratingBars');
+
+    starBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedRating = Number(btn.dataset.val);
+        starBtns.forEach(b => {
+          b.classList.toggle('active', Number(b.dataset.val) <= selectedRating);
+        });
+      });
+    });
+
+    function renderReviews() {
+      const total = reviews.length;
+      const sum = reviews.reduce((acc, r) => acc + r.rating, 0);
+      const avgNum = total ? sum / total : 0;
+      const avg = total ? avgNum.toFixed(1) : '0.0';
+      const filledStars = Math.round(avgNum);
+
+      avgScore.textContent = avg;
+      avgStars.textContent = '★'.repeat(filledStars) + '☆'.repeat(5 - filledStars);
+      totalReviews.textContent = `${total} ulasan`;
+
+      ratingBars.innerHTML = '';
+      for (let i = 5; i >= 1; i--) {
+        const count = reviews.filter(r => r.rating === i).length;
+        const pct = total ? (count / total) * 100 : 0;
+        ratingBars.innerHTML += `
+          <div class="bar-row">
+            <span style="color:#d9a74a;">★</span>
+            <span>${i}</span>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+          </div>
+        `;
+      }
+
+      if (total === 0) {
+        reviewGrid.innerHTML = `<div class="review-empty">Belum ada ulasan. Jadilah yang pertama memberi rating!</div>`;
+        return;
+      }
+
+      reviewGrid.innerHTML = reviews.map(r => `
+        <div class="review-item">
+          <div class="review-name">${r.name}</div>
+          <p class="review-text">${r.text}</p>
+        </div>
+      `).join('');
+    }
+
+    reviewForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('revName').value.trim();
+      const text = document.getElementById('revText').value.trim();
+      if (!name || !text) return;
+
+      reviews.unshift({ name: name.endsWith(':') ? name : `${name}:`, rating: selectedRating, text });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(reviews));
+      renderReviews();
+      reviewForm.reset();
+      selectedRating = 5;
+      starBtns.forEach(b => b.classList.add('active'));
+    });
+
+    renderReviews();
+  </script>
+</body>
+</html>
