@@ -3,14 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- >>> UBAH DI SINI: Judul tab browser <<< -->
-  <title>Payment — Kaii Store x Elaina</title>
+  <title>Payment — Kaii Store</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      /* >>> UBAH DI SINI: Palet warna tema <<< */
       --bg-main: #f5f2fc;
       --bg-surface: #ece6fa;
       --card-bg: #ffffff;
@@ -43,7 +41,7 @@
       background-size: 100% 100%, 100% 100%, 22px 22px;
       color: var(--text-main);
       line-height: 1.5;
-      padding: 16px 14px 40px;
+      padding: 16px 14px 96px;
     }
 
     .container {
@@ -239,6 +237,39 @@
       margin-bottom: 14px;
     }
 
+    /* DANA BOX */
+    .dana-box {
+      background: var(--primary-soft);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dana-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .dana-number {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      letter-spacing: 0.4px;
+    }
+
+    .dana-holder {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
     /* QRIS */
     .qris-frame {
       background: linear-gradient(145deg, #f3eeff, #e7dcf9);
@@ -285,14 +316,15 @@
       justify-content: center;
       gap: 8px;
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
-      padding: 11px 18px;
+      padding: 10px 16px;
       border-radius: 12px;
       border: none;
       cursor: pointer;
       transition: all 0.2s ease;
       text-decoration: none;
+      flex-shrink: 0;
     }
 
     .btn-primary {
@@ -507,6 +539,57 @@
       margin-bottom: 2px;
     }
 
+    /* FLOATING MUSIC DOCK (ON / OFF) */
+    .music-dock {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 2px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 6px 10px 6px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(87, 58, 148, 0.25);
+      z-index: 50;
+      max-width: calc(100vw - 24px);
+    }
+
+    .music-status {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .music-toggle-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .music-toggle-btn.is-on {
+      background: linear-gradient(135deg, #8665cc 0%, #6343a6 100%);
+      color: #ffffff;
+    }
+
+    .music-toggle-btn.is-off {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1.5px solid var(--border-soft);
+    }
+
     /* MODAL ZOOM QRIS */
     .modal {
       position: fixed;
@@ -538,17 +621,15 @@
     <header class="hero-card">
       <div class="hero-top">
         <div>
-          <!-- >>> UBAH DI SINI: Identitas toko & handle <<< -->
           <div class="badge-pill">✦ kaii store</div>
-          <p class="hero-subtitle">The Wandering Witch's</p>
+          <p class="hero-subtitle">Digital Store Hub</p>
           <h1 class="hero-title">Kaii Store <span style="font-size:1.3rem;">✦</span></h1>
           <p class="hero-handle">@kaiistore.id</p>
           <div class="hero-banner-pill">✦ PAYMENT KAII STORE ✦</div>
         </div>
-        <!-- >>> UBAH DI SINI: Foto Elaina (samakan dengan nama file di GitHub) <<< -->
         <img
-          src="a06213402cd1f8fa422f3c9060a29867.jpg"
-          alt="Elaina - Kaii Store"
+          src="8bf699934d1b8baa5f8c33fa29e3b705.jpg"
+          alt="Profil - Kaii Store"
           class="hero-avatar"
         />
       </div>
@@ -558,14 +639,13 @@
     <section>
       <h2 class="section-title"><span class="sparkle">✦</span> Note Penting</h2>
       <div class="note-list">
-        <!-- >>> UBAH DI SINI: Isi catatan/aturan toko (01–04) <<< -->
         <div class="note-item">
           <div class="note-icon-wrap">🔮<span class="note-badge-num">01</span></div>
           <p class="note-text">Mau order? <strong>Chat admin dulu</strong> untuk konfirmasi order sebelum transfer ya! ♡</p>
         </div>
         <div class="note-item">
           <div class="note-icon-wrap">🪙<span class="note-badge-num">02</span></div>
-          <p class="note-text">Pembayaran via <strong>QRIS All Payment</strong> — support e-wallet &amp; bank, no fee.</p>
+          <p class="note-text">Transfer bisa via <strong>DANA</strong> atau <strong>QRIS All Payment</strong>.</p>
         </div>
         <div class="note-item">
           <div class="note-icon-wrap">📸<span class="note-badge-num">03</span></div>
@@ -578,6 +658,21 @@
       </div>
     </section>
 
+    <!-- DANA -->
+    <section>
+      <h2 class="section-title"><span class="sparkle">✦</span> Transfer DANA</h2>
+      <div class="card">
+        <div class="dana-box">
+          <div>
+            <div class="dana-label">DANA</div>
+            <div class="dana-number" id="danaNumber">081316289415</div>
+            <div class="dana-holder">A/N BATARA REZZA</div>
+          </div>
+          <button type="button" id="copyDanaBtn" class="btn btn-primary">Salin</button>
+        </div>
+      </div>
+    </section>
+
     <!-- QRIS -->
     <section>
       <h2 class="section-title"><span class="sparkle">✦</span> QRIS All Payment</h2>
@@ -586,20 +681,18 @@
         <p class="card-desc">Scan pakai aplikasi apa saja. Tap gambar untuk perbesar.</p>
 
         <div class="qris-frame" id="qrisFrame">
-          <!-- >>> UBAH DI SINI: Gambar QRIS (samakan dengan nama file di GitHub) <<< -->
           <img
             id="qrisImage"
-            src="IMG_20261230_031409.jpg"
-            alt="QRIS Kaii Store x Elaina"
+            src="IMG-20261106-WA0002.jpg"
+            alt="QRIS Kaii Store"
             class="qris-img"
           />
         </div>
 
-        <!-- >>> UBAH DI SINI: Daftar metode pembayaran yang tampil <<< -->
         <div class="payment-chips">
-          <span class="chip">gopay</span>
-          <span class="chip">OVO</span>
           <span class="chip">DANA</span>
+          <span class="chip">GoPay</span>
+          <span class="chip">OVO</span>
           <span class="chip">ShopeePay</span>
           <span class="chip">BCA</span>
           <span class="chip">Mandiri</span>
@@ -609,8 +702,7 @@
         </div>
 
         <div style="text-align:center;">
-          <!-- >>> UBAH DI SINI: Link & nama file download QRIS <<< -->
-          <a id="downloadQrisBtn" href="IMG_20261230_031409.jpg" download="QRIS-Kaii-Store-Elaina.jpg" class="btn btn-primary">
+          <a id="downloadQrisBtn" href="IMG-20261106-WA0002.jpg" download="QRIS-Kaii-Store.jpg" class="btn btn-primary">
             ↓ Simpan QRIS
           </a>
         </div>
@@ -623,7 +715,6 @@
       <div class="card">
         <h3 class="card-title">Sudah transfer?</h3>
         <p class="card-desc">
-          <!-- >>> UBAH DI SINI: Teks nomor WA admin yang terlihat <<< -->
           Kirim bukti transfer ke WhatsApp admin <strong>089507835007</strong>.
         </p>
 
@@ -633,14 +724,21 @@
         </div>
 
         <div class="form-group">
+          <label class="form-label" for="methodSelect">Metode pembayaran</label>
+          <select id="methodSelect" class="form-input">
+            <option value="DANA (081316289415 - BATARA REZZA)">DANA — 081316289415</option>
+            <option value="QRIS All Payment">QRIS All Payment</option>
+          </select>
+        </div>
+
+        <div class="form-group">
           <label class="form-label" for="orderNote">Pesanan (opsional)</label>
-          <!-- >>> UBAH DI SINI: Contoh pesanan di placeholder <<< -->
           <input type="text" id="orderNote" class="form-input" placeholder="contoh: MLBB 399💎 / Alight Motion 1 thn" />
         </div>
 
         <div class="preview-box" id="waPreview">
-          <strong>Metode:</strong> QRIS All Payment.<br/>
-          Pesan: "Halo kak! payment confirmation from [nama] via QRIS All Payment, tolong dicek ya~"
+          <strong>Metode:</strong> DANA (081316289415 - BATARA REZZA).<br/>
+          Pesan: "Halo kak! payment confirmation from [nama] via DANA (081316289415 - BATARA REZZA), tolong dicek ya~"
         </div>
 
         <button type="button" id="sendWaBtn" class="btn btn-primary btn-full">
@@ -688,9 +786,8 @@
 
     <!-- FOOTER -->
     <footer class="footer">
-      <!-- >>> UBAH DI SINI: Footer & copyright <<< -->
-      <strong>Kaii Store x Elaina</strong>
-      Pastikan nama penerima sesuai sebelum membayar.<br/>
+      <strong>Kaii Store</strong>
+      DANA A/N BATARA REZZA · Pastikan penerima sesuai sebelum membayar.<br/>
       © 2026 Kaii Store
     </footer>
   </main>
@@ -700,28 +797,58 @@
     <img id="qrisModalImg" src="" alt="QRIS Zoom" />
   </div>
 
+  <!-- BACKGROUND AUDIO + ON/OFF DOCK -->
+  <audio id="bgMusic" src="sound.mp3" autoplay loop playsinline preload="auto"></audio>
+  <div class="music-dock" role="region" aria-label="Kontrol lagu">
+    <span class="music-status" id="musicStatus">♫ Lagu: Memuat...</span>
+    <button type="button" class="music-toggle-btn is-on" id="musicToggleBtn" aria-pressed="true">
+      OFF
+    </button>
+  </div>
+
   <script>
-    // ====== 1. WHATSAPP CONFIRMATION ======
-    // >>> UBAH DI SINI: Nomor WA admin (format 62..., tanpa + atau spasi) <<<
+    // ====== 1. SALIN DANA ======
+    const copyDanaBtn = document.getElementById('copyDanaBtn');
+    const danaNumber = document.getElementById('danaNumber').textContent.trim();
+
+    copyDanaBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(danaNumber);
+        copyDanaBtn.textContent = 'Tersalin';
+      } catch {
+        const temp = document.createElement('textarea');
+        temp.value = danaNumber;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        copyDanaBtn.textContent = 'Tersalin';
+      }
+      setTimeout(() => { copyDanaBtn.textContent = 'Salin'; }, 1800);
+    });
+
+    // ====== 2. WHATSAPP CONFIRMATION ======
     const WA_NUMBER = '6289507835007';
     const senderName = document.getElementById('senderName');
+    const methodSelect = document.getElementById('methodSelect');
     const orderNote = document.getElementById('orderNote');
     const waPreview = document.getElementById('waPreview');
     const sendWaBtn = document.getElementById('sendWaBtn');
 
     function buildWaMessage() {
       const name = senderName.value.trim() || '[nama]';
+      const method = methodSelect.value;
       const order = orderNote.value.trim();
       const orderPart = order ? ` (${order})` : '';
-      // >>> UBAH DI SINI: Template pesan WhatsApp otomatis <<<
-      return `Halo kak! payment confirmation from ${name}${orderPart} via QRIS All Payment, tolong dicek ya~`;
+      return `Halo kak! payment confirmation from ${name}${orderPart} via ${method}, tolong dicek ya~`;
     }
 
     function updatePreview() {
-      waPreview.innerHTML = `<strong>Metode:</strong> QRIS All Payment.<br/>Pesan: "${buildWaMessage()}"`;
+      waPreview.innerHTML = `<strong>Metode:</strong> ${methodSelect.value}.<br/>Pesan: "${buildWaMessage()}"`;
     }
 
     senderName.addEventListener('input', updatePreview);
+    methodSelect.addEventListener('change', updatePreview);
     orderNote.addEventListener('input', updatePreview);
 
     sendWaBtn.addEventListener('click', () => {
@@ -734,7 +861,7 @@
       window.open(url, '_blank');
     });
 
-    // ====== 2. MODAL ZOOM QRIS ======
+    // ====== 3. MODAL ZOOM QRIS ======
     const qrisFrame = document.getElementById('qrisFrame');
     const qrisImage = document.getElementById('qrisImage');
     const qrisModal = document.getElementById('qrisModal');
@@ -749,9 +876,8 @@
       qrisModal.classList.remove('open');
     });
 
-    // ====== 3. RATE & ULASAN ======
-    // >>> UBAH DI SINI: Key penyimpanan ulasan (kosongkan ulasan awal) <<<
-    const STORAGE_KEY = 'kaii_elaina_reviews_v2';
+    // ====== 4. RATE & ULASAN ======
+    const STORAGE_KEY = 'kaii_store_reviews_v3';
     const defaultReviews = [];
 
     let reviews = JSON.parse(localStorage.getItem(STORAGE_KEY));
@@ -829,6 +955,82 @@
     });
 
     renderReviews();
+
+    // ====== 5. PERSISTENT AUDIO + ON/OFF TOGGLE ======
+    const bgMusic = document.getElementById('bgMusic');
+    const musicStatus = document.getElementById('musicStatus');
+    const musicToggleBtn = document.getElementById('musicToggleBtn');
+    let isMusicOn = true;
+
+    function syncAudioUI(hintText) {
+      if (bgMusic.error) {
+        musicStatus.textContent = '⚠ sound.mp3 tidak ada';
+        musicToggleBtn.textContent = 'ON';
+        musicToggleBtn.className = 'music-toggle-btn is-off';
+        musicToggleBtn.setAttribute('aria-pressed', 'false');
+        return;
+      }
+
+      if (isMusicOn && !bgMusic.paused) {
+        musicStatus.textContent = '♫ Lagu: ON';
+        musicToggleBtn.textContent = 'OFF';
+        musicToggleBtn.className = 'music-toggle-btn is-on';
+        musicToggleBtn.setAttribute('aria-pressed', 'true');
+      } else {
+        musicStatus.textContent = hintText || '🔇 Lagu: OFF';
+        musicToggleBtn.textContent = 'ON';
+        musicToggleBtn.className = 'music-toggle-btn is-off';
+        musicToggleBtn.setAttribute('aria-pressed', 'false');
+      }
+    }
+
+    async function turnMusicOn() {
+      isMusicOn = true;
+      try {
+        await bgMusic.play();
+        syncAudioUI();
+      } catch {
+        syncAudioUI('♫ Ketuk layar / ON');
+      }
+    }
+
+    function turnMusicOff() {
+      isMusicOn = false;
+      bgMusic.pause();
+      bgMusic.currentTime = 0;
+      syncAudioUI('🔇 Lagu: OFF');
+    }
+
+    window.addEventListener('DOMContentLoaded', turnMusicOn);
+    window.addEventListener('load', () => {
+      if (isMusicOn && bgMusic.paused) turnMusicOn();
+    });
+
+    // Fallback autoplay jika browser memblokir sebelum sentuhan pertama
+    ['pointerdown', 'touchstart', 'keydown'].forEach(ev => {
+      document.addEventListener(ev, () => {
+        if (isMusicOn && bgMusic.paused && !bgMusic.error) {
+          turnMusicOn();
+        }
+      }, { passive: true });
+    });
+
+    musicToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (isMusicOn && !bgMusic.paused) {
+        turnMusicOff();
+      } else {
+        turnMusicOn();
+      }
+    });
+
+    bgMusic.addEventListener('play', () => {
+      if (isMusicOn) syncAudioUI();
+    });
+    bgMusic.addEventListener('pause', () => {
+      if (!isMusicOn) syncAudioUI('🔇 Lagu: OFF');
+    });
+    bgMusic.addEventListener('error', () => syncAudioUI());
   </script>
 </body>
 </html>
